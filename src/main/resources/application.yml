@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: service-registry
+  profiles:
+    active: "local"
+    main:
+      banner-mode: "off"
+  freemarker:
+    template-loader-path: classpath:/templates/
+    prefer-file-system-access: false
+  security:
+    basic:
+      enabled: false
+
+server:
+  address: 0.0.0.0
+#mdm base server package this will be used in logs
+app:
+  server:
+    base:
+      package: org.example
+
+#path where all property and config exists
+prop:
+  config:
+    path: ${base.dir.path}/properties
+#Logging Configuration
+# file name from where file will be accessed
+logging:
+  config: ${prop.config.path}/logback-spring.xml
+
+#encryption tool salt
+jasypt:
+  encryptor:
+    password: Progr@mFighter
+#eureka properties
+eureka:
+  instance:
+    healthCheckUrlPath: /actuator/health
+    prefer-ip-address: true
+  client:
+    healthCheck:
+      enabled: true
+    fetch-registry: false
+    register-with-eureka: false
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+
+
+#Spring Actuators
+management:
+  endpoint:
+    health:
+      enabled: true
+    web:
+      exposure:
+        include: health,info
+      base-path: /
+      path-mapping:
+        health: test

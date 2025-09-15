@@ -1,0 +1,9 @@
+#server settings
+server:
+  env: dev
+  port: 8761
+
+
+base:
+  dir:
+    path: C:/Users/sajha/jio-work-space/learning/project-run
